@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "checklist": [
+    {
+      "id": "VC001",
+      "category": "Organization",
+      "task": "Independently locate the organization's official website.",
+      "priority": "high"
+    },
+    {
+      "id": "VC002",
+      "category": "Opportunity",
+      "task": "Check whether the opportunity appears on the official careers or scholarship portal.",
+      "priority": "high"
+    },
+    {
+      "id": "VC003",
+      "category": "Email",
+      "task": "Compare the sender's email with independently verified official contact information.",
+      "priority": "high"
+    },
+    {
+      "id": "VC004",
+      "category": "Payment",
+      "task": "Confirm any requested fees through official channels before making a payment.",
+      "priority": "high"
+    },
+    {
+      "id": "VC005",
+      "category": "Links",
+      "task": "Compare the application link's domain with the organization's official website without opening suspicious links.",
+      "priority": "high"
+    },
+    {
+      "id": "VC006",
+      "category": "Data privacy",
+      "task": "Avoid disclosing passwords, OTPs, banking PINs or unnecessary personal information.",
+      "priority": "critical"
+    },
+    {
+      "id": "VC007",
+      "category": "Recruitment",
+      "task": "Verify the selection process, job responsibilities, stipend and eligibility requirements.",
+      "priority": "medium"
+    },
+    {
+      "id": "VC008",
+      "category": "College verification",
+      "task": "Contact your college placement cell or scholarship coordinator using known contact details.",
+      "priority": "high"
+    },
+    {
+      "id": "VC009",
+      "category": "Urgency",
+      "task": "Pause and independently verify demands for immediate payment or personal information.",
+      "priority": "high"
+    },
+    {
+      "id": "VC010",
+      "category": "Reporting",
+      "task": "If fraud is suspected, preserve relevant evidence and use official cybercrime reporting resources.",
+      "priority": "high",
+      "resource": "https://cybercrime.gov.in/"
+    }
+  ],
+  "disclaimer": "Completing this checklist assists independent verification but does not guarantee that an opportunity is authentic."
+}
