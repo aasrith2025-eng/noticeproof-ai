@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "resources": [
+    {
+      "id": "TR001",
+      "name": "National Career Service",
+      "category": "Employment",
+      "url": "https://www.ncs.gov.in/",
+      "purpose": "Employment opportunities and recruitment fraud awareness."
+    },
+    {
+      "id": "TR002",
+      "name": "National Scholarship Portal",
+      "category": "Scholarships",
+      "url": "https://scholarships.gov.in/",
+      "purpose": "Verify available government scholarship schemes."
+    },
+    {
+      "id": "TR003",
+      "name": "AICTE Internship Portal",
+      "category": "Internships",
+      "url": "https://internship.aicte-india.org/",
+      "purpose": "Explore internships listed through the AICTE platform."
+    },
+    {
+      "id": "TR004",
+      "name": "CERT-In",
+      "category": "Cybersecurity",
+      "url": "https://www.cert-in.org.in/",
+      "purpose": "Cybersecurity advisories and awareness resources."
+    },
+    {
+      "id": "TR005",
+      "name": "National Cyber Crime Reporting Portal",
+      "category": "Fraud Reporting",
+      "url": "https://cybercrime.gov.in/",
+      "purpose": "Access official cybercrime reporting resources."
+    },
+    {
+      "id": "TR006",
+      "name": "FTC Student Job Scam Advisory",
+      "category": "Fraud Awareness",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2025/05/college-students-avoid-scammers-while-you-job-hunt",
+      "purpose": "Understand common employment scams targeting college students."
+    }
+  ],
+  "disclaimer": "These resources assist independent verification. Listing an organization or portal does not establish the authenticity of an individual opportunity."
+}      
