@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "status": "prototype",
+  "rules": [
+    {
+      "id": "R001",
+      "name": "Suspicious upfront payment",
+      "weight": 25,
+      "trigger": "Payment demanded to secure a job or internship.",
+      "exception": "A notice stating that no payment is required must not trigger this rule.",
+      "recommendation": "Verify the opportunity through official employer channels before paying.",
+      "source": "https://consumer.ftc.gov/consumer-alerts/2025/05/college-students-avoid-scammers-while-you-job-hunt"
+    },
+    {
+      "id": "R002",
+      "name": "Suspicious financial information request",
+      "weight": 25,
+      "trigger": "An initial recruitment message requests private financial information through email or messaging.",
+      "exception": "Legitimate payroll onboarding or general safety advice requires different handling.",
+      "recommendation": "Verify the recruiter independently before submitting financial information.",
+      "source": "https://consumer.ftc.gov/consumer-alerts/2025/05/college-students-avoid-scammers-while-you-job-hunt"
+    },
+    {
+      "id": "R003",
+      "name": "Email domain inconsistency",
+      "weight": 20,
+      "trigger": "A visible sender domain conflicts with an independently established official organization domain.",
+      "exception": "Authorized recruitment agencies may use different email domains.",
+      "recommendation": "Compare the sender with independently obtained official contact details."
+    },
+    {
+      "id": "R004",
+      "name": "Artificial urgency",
+      "weight": 15,
+      "trigger": "Pressure to immediately pay money or disclose sensitive information.",
+      "exception": "An ordinary application deadline is insufficient evidence.",
+      "recommendation": "Pause and verify the opportunity before taking action."
+    },
+    {
+      "id": "R005",
+      "name": "Suspicious recruitment process",
+      "weight": 10,
+      "trigger": "Guaranteed employment combined with an unclear or suspicious selection process.",
+      "exception": "Some legitimate internships use alternative selection methods.",
+      "recommendation": "Confirm the selection process through official recruitment channels."
+    },
+    {
+      "id": "R006",
+      "name": "Questionable compensation claims",
+      "weight": 5,
+      "trigger": "Implausible earnings promises combined with unclear job responsibilities.",
+      "exception": "A high salary or stipend alone is insufficient evidence.",
+      "recommendation": "Verify compensation and job responsibilities independently."
+    },
+    {
+      "id": "R007",
+      "name": "Credential disclosure request",
+      "weight": 25,
+      "critical": true,
+      "trigger": "A recruiter requests disclosure of a password, OTP or banking PIN.",
+      "exception": "A message warning users against credential disclosure must not trigger this rule.",
+      "recommendation": "Never disclose passwords, banking PINs or OTPs to recruiters."
+    }
+  ],
+  "assessment": {
+    "lowRiskMaximum": 29,
+    "mediumRiskMaximum": 59,
+    "highRiskMinimum": 60,
+    "criticalOverride": true,
+    "maximumScore": 100,
+    "insufficientEvidenceAllowed": true,
+    "disclaimer": "This prototype score represents detected risk indicators. Opportunity authenticity requires independent verification."
+  }
+}
