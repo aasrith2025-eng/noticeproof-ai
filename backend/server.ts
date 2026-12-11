@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -77,13 +79,56 @@ function validFileSignature(
 
 // Home endpoint
 
-app.get("/", (_req, res) => {
-    res.json({
-        name: "NoticeProof AI",
-        message: "NoticeProof AI backend is running",
-        status: "ONLINE",
-        version: "1.0"
-    });
+// Trusted verification resources endpoint
+
+app.get("/api/resources", (_req, res) => {
+    try {
+        const filePath = path.resolve(
+            process.cwd(),
+            "../data/trustedResources.json"
+        );
+
+        const resources = JSON.parse(
+            fs.readFileSync(filePath, "utf-8")
+        );
+
+        return res.json({
+            success: true,
+            ...resources
+        });
+
+    } catch {
+        return res.status(500).json({
+            success: false,
+            error: "Unable to load trusted resources."
+        });
+    }
+});
+
+// Student verification checklist endpoint
+
+app.get("/api/checklist", (_req, res) => {
+    try {
+        const filePath = path.resolve(
+            process.cwd(),
+            "../data/verificationChecklist.json"
+        );
+
+        const checklist = JSON.parse(
+            fs.readFileSync(filePath, "utf-8")
+        );
+
+        return res.json({
+            success: true,
+            ...checklist
+        });
+
+    } catch {
+        return res.status(500).json({
+            success: false,
+            error: "Unable to load verification checklist."
+        });
+    }
 });
 
 // Health endpoint

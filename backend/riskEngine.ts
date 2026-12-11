@@ -32,6 +32,9 @@ export function assessRisk(analysis: NoticeAnalysis) {
     const isRecruitment =
         /internship|job|employment|recruitment/i.test(type);
 
+    const isScholarship =
+        /scholarship|financial aid|education grant/i.test(type);
+
     function addRule(id: string, evidence: string) {
         const rule = config.rules.find(
             (r: any) => r.id === id
@@ -66,12 +69,22 @@ export function assessRisk(analysis: NoticeAnalysis) {
 
     // R001 - Suspicious upfront payment
 
+    // R001 - Suspicious upfront payment
+
+    // R001 - Suspicious upfront payment
+
     const paymentEvidence = findEvidence(
-        /\b(pay|deposit|transfer|payment required)\b.{0,100}\b(fee|confirm|secure|position|offer)\b/i
+        /\b(pay|deposit|transfer|payment required)\b.{0,150}\b(fee|confirm|secure|position|offer|claim|release|receive)\b/i
     );
 
+    const scholarshipPayment =
+        isScholarship &&
+        /\b(claim|release|receive|disburse|confirm|secure|processing fee)\b/i.test(
+            text + " " + (analysis.payment_purpose || "")
+        );
+
     if (
-        isRecruitment &&
+        (isRecruitment || scholarshipPayment) &&
         analysis.registration_fee &&
         !/^(0|free|none|no fee)$/i.test(
             analysis.registration_fee.trim()
@@ -83,14 +96,18 @@ export function assessRisk(analysis: NoticeAnalysis) {
 
     // R002 - Suspicious financial information request
 
+    // R002 - Suspicious financial information request
+
     const financialEvidence = findEvidence(
-        /\b(send|share|provide|submit)\b.{0,100}\b(bank account|bank details|card details|credit card|debit card)\b/i
+        /\b(send|share|provide|submit|reply|forward|disclose)\b.{0,150}\b(bank account|bank details|card details|credit card|debit card)\b/i
     );
 
     if (
-        isRecruitment &&
+        (isRecruitment || isScholarship) &&
         financialEvidence &&
-        !/payroll|onboarding/i.test(text)
+        !/payroll|onboarding|official disbursement portal/i.test(
+            financialEvidence
+        )
     ) {
         addRule("R002", financialEvidence);
     }
@@ -119,13 +136,13 @@ export function assessRisk(analysis: NoticeAnalysis) {
     // R005 - Suspicious recruitment process
 
     const guaranteedSelection =
-        /you have been selected|guaranteed job|guaranteed employment|guaranteed selection|direct selection/i.test(
+        /you have been selected|guaranteed job|guaranteed employment|guaranteed selection|direct selection|guaranteed an internship|guaranteed internship/i.test(
             text
         );
 
     const suspiciousSelection =
-        /no interview|no assessment|no evaluation|no screening/i.test(
-            selection || text
+        /no interview|no assessment|no evaluation|no screening|without any screening|without interview|without assessment|without any interview/i.test(
+            selection + " " + text
         );
 
     if (
@@ -153,7 +170,7 @@ export function assessRisk(analysis: NoticeAnalysis) {
     // R007 - Credential disclosure request
 
     const credentialEvidence = findEvidence(
-        /\b(send|share|provide|submit|disclose|forward|tell)\b.{0,100}\b(otp|password|banking pin|upi pin|one.time password)\b/i
+        /\b(send|share|provide|submit|disclose|forward|tell|reply)\b.{0,150}\b(otps?|passwords?|banking pins?|upi pins?|one.time passwords?)\b/i
     );
 
     if (credentialEvidence) {
@@ -182,7 +199,16 @@ export function assessRisk(analysis: NoticeAnalysis) {
         riskLevel = "CRITICAL";
     } else if (
         analysis.content_readability === "unreadable" ||
-        text.trim().length < 30
+        text.trim().length < 30 ||
+        (
+            indicators.length === 0 &&
+            !analysis.organization_name &&
+            !analysis.contact_email &&
+            !analysis.application_deadline &&
+            !analysis.eligibility_requirements &&
+            !analysis.selection_process &&
+            analysis.visible_urls.length === 0
+        )
     ) {
         riskLevel = "INSUFFICIENT_EVIDENCE";
     } else if (
@@ -190,7 +216,8 @@ export function assessRisk(analysis: NoticeAnalysis) {
     ) {
         riskLevel = "HIGH";
     } else if (
-        riskScore > config.assessment.lowRiskMaximum
+        riskScore > config.assessment.lowRiskMaximum ||
+        indicators.some(item => item.id === "R002")
     ) {
         riskLevel = "MEDIUM";
     } else {

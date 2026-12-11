@@ -54,7 +54,7 @@ const tests = [
     {
         name: "Suspicious financial information request",
         expectedScore: 25,
-        expectedLevel: "LOW",
+        expectedLevel: "MEDIUM",
         analysis: {
             ...base,
             sensitive_information_requested: ["Bank account details"],
@@ -78,7 +78,7 @@ const tests = [
     {
         name: "Security awareness notice",
         expectedScore: 0,
-        expectedLevel: "LOW",
+        expectedLevel: "INSUFFICIENT_EVIDENCE",
         analysis: {
             ...base,
             extracted_text:
@@ -98,7 +98,7 @@ const tests = [
 
     {
         name: "Suspicious scholarship notice",
-        expectedScore: 40,
+        expectedScore: 65,
         expectedLevel: "CRITICAL",
         analysis: {
             ...base,
@@ -112,6 +112,81 @@ const tests = [
         }
     }
 ];
+tests.push(
+    {
+        name: "Scholarship credential disclosure",
+        expectedScore: 25,
+        expectedLevel: "CRITICAL",
+        analysis: {
+            ...base,
+            opportunity_type: "scholarship",
+            sensitive_information_requested: [
+                "Banking PIN",
+                "OTP"
+            ],
+            extracted_text:
+                "Your scholarship has been approved. Reply with your banking PIN and OTP to receive the scholarship amount."
+        }
+    },
+
+    {
+        name: "Financial information requested by reply",
+        expectedScore: 25,
+        expectedLevel: "MEDIUM",
+        analysis: {
+            ...base,
+            sensitive_information_requested: [
+                "Bank account details"
+            ],
+            extracted_text:
+                "To apply for our internship, reply to this email with your private bank account details before the interview."
+        }
+    },
+
+    {
+        name: "Incomplete scholarship announcement",
+        expectedScore: 0,
+        expectedLevel: "INSUFFICIENT_EVIDENCE",
+        analysis: {
+            ...base,
+            opportunity_type: "scholarship",
+            extracted_text:
+                "Scholarship available. Apply now. More details coming soon."
+        }
+    },
+
+    {
+        name: "Optional paid training programme",
+        expectedScore: 0,
+        expectedLevel: "INSUFFICIENT_EVIDENCE",
+        analysis: {
+            ...base,
+            opportunity_type: "training",
+            registration_fee: "Rs. 500",
+            extracted_text:
+                "Our optional Python training course costs Rs. 500. This course does not guarantee employment or internship placement."
+        }
+    },
+
+    {
+        name: "Scholarship payment and bank details request",
+        expectedScore: 90,
+        expectedLevel: "CRITICAL",
+        analysis: {
+            ...base,
+            opportunity_type: "scholarship",
+            registration_fee: "Rs. 799",
+            payment_purpose: "To claim scholarship",
+            payment_deadline: "within 2 hours",
+            sensitive_information_requested: [
+                "Bank account details",
+                "OTP"
+            ],
+            extracted_text:
+                "To claim your scholarship, pay Rs. 799 as a processing fee within 2 hours. Send your bank account details and OTP for verification."
+        }
+    }
+);
 
 let passed = 0;
 
