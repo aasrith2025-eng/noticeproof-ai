@@ -9,17 +9,8 @@ import type {
   UserProfile,
 } from '../types';
 
-/**
- * NoticeProof Centralized REST API Service Layer
- * ----------------------------------------------
- * Prepared for future PHP or Node.js REST API integration.
- * During this frontend-only development stage, endpoints are configured
- * structurally and return explicit SERVICE_NOT_CONNECTED responses rather than
- * calling non-existent endpoints or fabricating authentication/analysis data.
- */
-
 export const API_CONFIG = {
-  baseUrl: import.meta.env.VITE_API_BASE_URL || '/api',
+  baseUrl: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:4000/api',
   endpoints: {
     login: '/auth/login',
     register: '/auth/register',
@@ -29,7 +20,7 @@ export const API_CONFIG = {
     historyById: (id: string) => `/history/${encodeURIComponent(id)}`,
     profile: '/profile',
   },
-  maxUploadBytes: 10 * 1024 * 1024, // Configurable 10 MB prototype limit
+  maxUploadBytes: 10 * 1024 * 1024,
 } as const;
 
 export interface ApiResult<T> {
@@ -38,116 +29,320 @@ export interface ApiResult<T> {
   error?: ApiServiceError;
 }
 
-function buildNotConnectedError(endpoint: string, actionLabel: string): ApiServiceError {
+function buildNotConnectedError(
+  endpoint: string,
+  actionLabel: string
+): ApiServiceError {
   return {
     code: 'SERVICE_NOT_CONNECTED',
     endpoint: `${API_CONFIG.baseUrl}${endpoint}`,
-    message: `${actionLabel} is not connected to a live backend yet. This frontend is ready for REST API integration at ${API_CONFIG.baseUrl}${endpoint}.`,
+    message: `${actionLabel} is awaiting backend integration.`,
   };
 }
 
-/**
- * Future integration helper: builds FormData for multipart screenshot/PDF uploads
- * or JSON payload for text submissions.
- */
-export function buildAnalysisPayload(request: AnalysisRequest): FormData | Record<string, unknown> {
+export function buildAnalysisPayload(
+  request: AnalysisRequest
+): FormData | Record<string, unknown> {
+  const context = [
+    request.opportunityTitle && `Title: ${request.opportunityTitle}`,
+    request.claimedOrganization && `Claimed organization: ${request.claimedOrganization}`,
+    request.senderEmail && `Sender email: ${request.senderEmail}`,
+    request.applicationUrl && `Application URL: ${request.applicationUrl}`,
+  ].filter(Boolean).join('\n');
+
+  const text = [request.rawText, context]
+    .filter(Boolean)
+    .join('\n\n');
+
   if (request.inputMode === 'screenshot' || request.inputMode === 'pdf') {
     const formData = new FormData();
-    formData.append('inputMode', request.inputMode);
-    formData.append('opportunityType', request.opportunityType);
-    if (request.opportunityTitle) formData.append('opportunityTitle', request.opportunityTitle);
-    if (request.claimedOrganization) formData.append('claimedOrganization', request.claimedOrganization);
-    if (request.senderEmail) formData.append('senderEmail', request.senderEmail);
-    if (request.applicationUrl) formData.append('applicationUrl', request.applicationUrl);
-    if (request.file) formData.append('file', request.file);
-    formData.append('privacyAcknowledged', String(request.privacyAcknowledged));
+
+    if (request.file) {
+      formData.append('file', request.file);
+    }
+
+    if (text) {
+      formData.append('text', text);
+    }
+
     return formData;
   }
 
-  return {
-    inputMode: request.inputMode,
-    opportunityTitle: request.opportunityTitle || undefined,
-    opportunityType: request.opportunityType,
-    claimedOrganization: request.claimedOrganization || undefined,
-    senderEmail: request.senderEmail || undefined,
-    applicationUrl: request.applicationUrl || undefined,
-    rawText: request.rawText || '',
-    privacyAcknowledged: request.privacyAcknowledged,
-  };
+  return { text };
 }
 
 export const noticeProofApi = {
-  // POST /api/auth/login
-  async login(_payload: AuthenticationRequest): Promise<ApiResult<{ user: UserProfile; token: string }>> {
+
+  async login(
+    _payload: AuthenticationRequest
+  ): Promise<ApiResult<{ user: UserProfile; token: string }>> {
     return {
       ok: false,
-      error: buildNotConnectedError(API_CONFIG.endpoints.login, 'Authentication service'),
+      error: buildNotConnectedError(
+        API_CONFIG.endpoints.login,
+        'Authentication service'
+      ),
     };
   },
 
-  // POST /api/auth/register
-  async register(_payload: RegistrationRequest): Promise<ApiResult<{ user: UserProfile }>> {
+  async register(
+    _payload: RegistrationRequest
+  ): Promise<ApiResult<{ user: UserProfile }>> {
     return {
       ok: false,
-      error: buildNotConnectedError(API_CONFIG.endpoints.register, 'Account registration service'),
+      error: buildNotConnectedError(
+        API_CONFIG.endpoints.register,
+        'Account registration service'
+      ),
     };
   },
 
-  // POST /api/auth/reset-password
-  async resetPassword(_payload: PasswordResetRequest): Promise<ApiResult<{ requested: boolean }>> {
+  async resetPassword(
+    _payload: PasswordResetRequest
+  ): Promise<ApiResult<{ requested: boolean }>> {
     return {
       ok: false,
-      error: buildNotConnectedError(API_CONFIG.endpoints.resetPassword, 'Password recovery service'),
+      error: buildNotConnectedError(
+        API_CONFIG.endpoints.resetPassword,
+        'Password recovery service'
+      ),
     };
   },
 
-  // POST /api/analyze
-  async analyzeOpportunity(request: AnalysisRequest): Promise<ApiResult<AnalysisResponse>> {
-    // Prepare payload cleanly for future integration without transmitting externally
-    void buildAnalysisPayload(request);
-    return {
-      ok: false,
-      error: buildNotConnectedError(API_CONFIG.endpoints.analyze, 'Opportunity analysis engine'),
-    };
+  async analyzeOpportunity(
+    request: AnalysisRequest
+  ): Promise<ApiResult<AnalysisResponse>> {
+
+    const endpoint =
+      `${API_CONFIG.baseUrl}${API_CONFIG.endpoints.analyze}`;
+
+    try {
+      const payload = buildAnalysisPayload(request);
+      const isMultipart = payload instanceof FormData;
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: isMultipart
+          ? undefined
+          : { 'Content-Type': 'application/json' },
+        body: isMultipart
+          ? payload
+          : JSON.stringify(payload),
+        signal: AbortSignal.timeout(180000),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        return {
+          ok: false,
+          error: {
+            code: 'NETWORK_ERROR',
+            endpoint,
+            message:
+              result.error ||
+              'Analysis failed. Please try again.',
+          },
+        };
+      }
+
+      const analysis = result.analysis;
+      const risk = result.risk;
+
+      if (
+        !analysis ||
+        !risk ||
+        typeof risk.risk_score !== 'number' ||
+        !Array.isArray(risk.detected_indicators) ||
+        !Array.isArray(risk.recommendations)
+      ) {
+        throw new Error('Invalid backend analysis response.');
+      }
+
+      const riskMap: Record<
+        string,
+        AnalysisResponse['riskLevel']
+      > = {
+        LOW: 'Low Risk',
+        MEDIUM: 'Medium Risk',
+        HIGH: 'High Risk',
+        CRITICAL: 'High Risk',
+        INSUFFICIENT_EVIDENCE: 'Insufficient Evidence',
+      };
+
+      const opportunityMap: Record<
+        string,
+        AnalysisRequest['opportunityType']
+      > = {
+        internship: 'Internship',
+        job: 'Job',
+        scholarship: 'Scholarship',
+        training: 'Training programme',
+        'training programme': 'Training programme',
+        certification: 'Certification course',
+        'certification course': 'Certification course',
+      };
+
+      const indicators: AnalysisResponse['indicators'] =
+        risk.detected_indicators.map((item: any) => ({
+          id: item.id,
+          ruleId: item.id,
+          name: item.name,
+          severity: item.critical
+            ? 'Critical'
+            : item.weight >= 20
+              ? 'High'
+              : item.weight >= 10
+                ? 'Medium'
+                : 'Low',
+          supportingEvidence: item.evidence || '',
+          explanation:
+            `Matched cybersecurity rule ${item.id}: ${item.name}.`,
+          recommendedAction: item.recommendation || '',
+          advisoryReference: item.source || undefined,
+        }));
+
+      const rawRiskLevel =
+        String(risk.risk_level).toUpperCase();
+
+      const report: AnalysisResponse = {
+        analysisId: `NP-${Date.now()}`,
+        analyzedAt:
+          result.timestamp || new Date().toISOString(),
+
+        isSampleIllustrative: false,
+
+        riskLevel:
+          riskMap[rawRiskLevel] || 'Insufficient Evidence',
+
+        riskScore: risk.risk_score,
+
+        summary:
+          `Backend assessment: ${rawRiskLevel}. ` +
+          `${indicators.length} suspicious indicators detected. ` +
+          `Opportunity authenticity has not been independently verified.`,
+
+        extracted: {
+          claimedOrganization:
+            analysis.organization_name ?? null,
+
+          opportunityType:
+            opportunityMap[
+              String(analysis.opportunity_type).toLowerCase()
+            ] || 'Other',
+
+          opportunityTitle:
+            request.opportunityTitle || null,
+
+          senderEmail:
+            analysis.contact_email ?? null,
+
+          salaryOrStipend:
+            analysis.salary_or_stipend ??
+            analysis.scholarship_amount ??
+            null,
+
+          registrationFee:
+            analysis.registration_fee ?? null,
+
+          applicationDeadline:
+            analysis.application_deadline ?? null,
+
+          applicationUrl:
+            analysis.visible_urls?.[0] ?? null,
+
+          recruitmentProcess:
+            analysis.selection_process ?? null,
+        },
+
+        criticalWarnings: indicators.filter(
+          (item) => item.severity === 'Critical'
+        ),
+
+        indicators,
+
+        verificationStatus: 'Not Verified',
+
+        recommendedActions: risk.recommendations,
+
+        disclaimer:
+          risk.disclaimer ||
+          'Risk assessment does not guarantee opportunity authenticity.',
+      };
+
+      return {
+        ok: true,
+        data: report,
+      };
+
+    } catch (error) {
+      return {
+        ok: false,
+        error: {
+          code: 'NETWORK_ERROR',
+          endpoint,
+          message:
+            error instanceof Error
+              ? error.message
+              : 'Unable to connect to the analysis server.',
+        },
+      };
+    }
   },
 
-  // GET /api/history
   async getHistory(): Promise<ApiResult<AnalysisHistory[]>> {
     return {
       ok: false,
-      error: buildNotConnectedError(API_CONFIG.endpoints.history, 'Analysis history storage'),
+      error: buildNotConnectedError(
+        API_CONFIG.endpoints.history,
+        'Analysis history storage'
+      ),
     };
   },
 
-  // GET /api/history/:id
-  async getHistoryById(id: string): Promise<ApiResult<AnalysisResponse>> {
+  async getHistoryById(
+    id: string
+  ): Promise<ApiResult<AnalysisResponse>> {
     return {
       ok: false,
-      error: buildNotConnectedError(API_CONFIG.endpoints.historyById(id), 'Saved report retrieval'),
+      error: buildNotConnectedError(
+        API_CONFIG.endpoints.historyById(id),
+        'Saved report retrieval'
+      ),
     };
   },
 
-  // DELETE /api/history/:id
-  async deleteHistoryItem(id: string): Promise<ApiResult<{ deleted: boolean }>> {
+  async deleteHistoryItem(
+    id: string
+  ): Promise<ApiResult<{ deleted: boolean }>> {
     return {
       ok: false,
-      error: buildNotConnectedError(API_CONFIG.endpoints.historyById(id), 'History deletion'),
+      error: buildNotConnectedError(
+        API_CONFIG.endpoints.historyById(id),
+        'History deletion'
+      ),
     };
   },
 
-  // GET /api/profile
   async getProfile(): Promise<ApiResult<UserProfile>> {
     return {
       ok: false,
-      error: buildNotConnectedError(API_CONFIG.endpoints.profile, 'Profile sync service'),
+      error: buildNotConnectedError(
+        API_CONFIG.endpoints.profile,
+        'Profile sync service'
+      ),
     };
   },
 
-  // PATCH /api/profile
-  async updateProfile(_updates: Partial<UserProfile>): Promise<ApiResult<UserProfile>> {
+  async updateProfile(
+    _updates: Partial<UserProfile>
+  ): Promise<ApiResult<UserProfile>> {
     return {
       ok: false,
-      error: buildNotConnectedError(API_CONFIG.endpoints.profile, 'Profile update service'),
+      error: buildNotConnectedError(
+        API_CONFIG.endpoints.profile,
+        'Profile update service'
+      ),
     };
   },
 };

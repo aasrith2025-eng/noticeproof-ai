@@ -8,7 +8,7 @@ import {
   ScanSearch,
   ShieldAlert,
 } from 'lucide-react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { ErrorState } from '../components/ErrorState';
 import { FileUploader } from '../components/FileUploader';
 import { ANALYSIS_STAGES, LoadingState } from '../components/LoadingState';
@@ -33,6 +33,7 @@ const MAX_TEXT_CHARS = 8000;
 export function ScanOpportunityPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { showToast } = useToast();
+  const navigate = useNavigate();
 
   const initialTab = searchParams.get('tab');
   const resolvedTab: ScannerInputMode =
@@ -167,12 +168,16 @@ export function ScanOpportunityPage() {
         privacyAcknowledged,
       });
 
-      if (!response.ok && response.error) {
-        setServiceNotice({
-          message: response.error.message,
-          endpoint: response.error.endpoint,
-        });
-      }
+      if (response.ok && response.data) {
+  navigate('/results', {
+    state: { report: response.data },
+  });
+} else {
+  setServiceNotice({
+    message: response.error?.message || 'Analysis failed. Please try again.',
+    endpoint: response.error?.endpoint,
+  });
+}
     } finally {
       setIsSubmitting(false);
     }
@@ -377,7 +382,7 @@ export function ScanOpportunityPage() {
                 <p className="mt-1">
                   Before submitting text, screenshots, or PDFs, remove any passwords, OTPs, Aadhaar
                   numbers, PAN numbers, banking credentials, or unnecessary personal details.
-                  Selected files remain strictly in your local browser during this frontend stage.
+                  Submitted content is sent to our backend and Gemini AI for analysis.
                 </p>
               </div>
             </div>
@@ -415,8 +420,8 @@ export function ScanOpportunityPage() {
 
           {serviceNotice && (
             <ErrorState
-              title="Analysis Service Awaiting Integration"
-              message={`${serviceNotice.message} During this frontend-only stage, no files are transmitted externally and no AI risk assessment is fabricated.`}
+              title="Analysis Unavailable"
+              message={serviceNotice.message}
               endpoint={serviceNotice.endpoint}
             />
           )}
@@ -434,7 +439,7 @@ export function ScanOpportunityPage() {
               {isSubmitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  <span>Checking Service...</span>
+                  <span>Analyzing Opportunity...</span>
                 </>
               ) : (
                 <>
