@@ -1,23 +1,24 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "status": "prototype",
   "rules": [
     {
       "id": "R001",
       "name": "Suspicious upfront payment",
       "weight": 25,
-      "trigger": "Payment demanded to secure a job or internship.",
-      "exception": "A notice stating that no payment is required must not trigger this rule.",
-      "recommendation": "Verify the opportunity through official employer channels before paying.",
+      "trigger": "Suspicious payment demanded to secure employment, an internship, or to claim or release a scholarship.",
+      "exception": "Legitimate disclosed application fees, optional training fees and notices stating that no payment is required must not automatically trigger this rule.",
+      "recommendation": "Verify the opportunity and requested payment through official channels before paying.",
       "source": "https://consumer.ftc.gov/consumer-alerts/2025/05/college-students-avoid-scammers-while-you-job-hunt"
     },
     {
       "id": "R002",
       "name": "Suspicious financial information request",
       "weight": 25,
-      "trigger": "An initial recruitment message requests private financial information through email or messaging.",
-      "exception": "Legitimate payroll onboarding or general safety advice requires different handling.",
-      "recommendation": "Verify the recruiter independently before submitting financial information.",
+      "minimumRiskLevel": "MEDIUM",
+      "trigger": "An internship, recruitment or scholarship notice requests private financial information in a suspicious context.",
+      "exception": "Legitimate payroll onboarding, official scholarship disbursement processes and general safety advice require different handling.",
+      "recommendation": "Independently verify the organization before submitting financial information.",
       "source": "https://consumer.ftc.gov/consumer-alerts/2025/05/college-students-avoid-scammers-while-you-job-hunt"
     },
     {
@@ -57,7 +58,7 @@
       "name": "Credential disclosure request",
       "weight": 25,
       "critical": true,
-      "trigger": "A recruiter requests disclosure of a password, OTP or banking PIN.",
+      "trigger": "A recruitment or scholarship notice requests disclosure of passwords, OTPs or banking PINs.",
       "exception": "A message warning users against credential disclosure must not trigger this rule.",
       "recommendation": "Never disclose passwords, banking PINs or OTPs to recruiters."
     }
