@@ -1,3 +1,4 @@
+import authRouter from "./authService";
 import fs from "node:fs";
 import path from "node:path";
 import "dotenv/config";
@@ -28,6 +29,8 @@ app.use(cors({
 app.use(express.json({
     limit: "512kb"
 }));
+
+app.use("/api/auth", authRouter);
 
 const supportedTypes = [
     "image/png",

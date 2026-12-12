@@ -3,3 +3,9 @@ node_modules/
 .env.*
 !.env.example
 dist/
+
+# Authentication database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
