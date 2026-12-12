@@ -41,7 +41,7 @@ interface User {
 const registerSchema = z.object({
     name: z.string().trim().min(2).max(100),
     email: z.string().trim().email().max(254),
-    password: z.string().min(15).max(128)
+    password: z.string().min(8).max(16)
 });
 
 const loginSchema = z.object({
@@ -94,7 +94,7 @@ router.post("/register", authLimiter, async (req, res) => {
         if (!parsed.success) {
             return res.status(400).json({
                 success: false,
-                error: "Provide a valid name, email and password of at least 15 characters."
+                error: "Provide a valid name, email and password of 8–16 characters."
             });
         }
 

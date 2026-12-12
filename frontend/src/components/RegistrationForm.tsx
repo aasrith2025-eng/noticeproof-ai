@@ -10,12 +10,15 @@ import {
   Mail,
   User,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuthSession } from '../hooks/useAuthSession';
 import { ErrorState } from './ErrorState';
 import { noticeProofApi } from '../services/api';
 import { evaluatePasswordStrength, isValidEmail } from '../utilities/validation';
 
 export function RegistrationForm() {
+    const navigate = useNavigate();
+  const { loginUser } = useAuthSession();
   const fullNameId = useId();
   const emailId = useId();
   const institutionId = useId();
@@ -65,13 +68,14 @@ export function RegistrationForm() {
     if (!password) {
       errors.password = 'Please create a password.';
     } else if (
-      !strength.checks.minLength ||
+      password.length < 8 ||
+password.length > 16 ||
       !strength.checks.hasUppercase ||
       !strength.checks.hasLowercase ||
       !strength.checks.hasNumber
     ) {
       errors.password =
-        'Password must be at least 8 characters and include uppercase, lowercase, and a number.';
+        'Password must be 8–16 characters and include uppercase, lowercase, and a number.';
     }
 
     if (!confirmPassword) {
@@ -108,6 +112,11 @@ export function RegistrationForm() {
       // Never store passwords or retain them unnecessarily
       setPassword('');
       setConfirmPassword('');
+      if (response.ok && response.data) {
+  loginUser(response.data.user, response.data.token);
+  navigate('/dashboard', { replace: true });
+  return;
+}
 
       if (!response.ok && response.error) {
         setServiceNotice({
@@ -132,8 +141,8 @@ export function RegistrationForm() {
       {serviceNotice && (
         <div className="mt-5">
           <ErrorState
-            title="Account Registration Awaiting Integration"
-            message={`${serviceNotice.message} No fake accounts are created or stored locally. You can explore the UI via Demo Workspace from the Sign In page.`}
+            title="Registration Failed"
+            message={serviceNotice.message}
             endpoint={serviceNotice.endpoint}
           />
         </div>
@@ -284,10 +293,10 @@ export function RegistrationForm() {
             <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-[#64748B]">
               <li className="flex items-center gap-1">
                 <Check
-                  className={`h-3 w-3 ${strength.checks.minLength ? 'text-emerald-600' : 'text-slate-300'}`}
+                  className={`h-3 w-3 ${(password.length >= 8 && password.length <= 16) ? 'text-emerald-600' : 'text-slate-300'}`}
                   aria-hidden="true"
                 />
-                <span>8+ characters</span>
+                <span>8–16 characters</span>
               </li>
               <li className="flex items-center gap-1">
                 <Check
@@ -405,7 +414,7 @@ export function RegistrationForm() {
           {isSubmitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Checking Service...</span>
+              <span>Creating Account...</span>
             </>
           ) : (
             <>

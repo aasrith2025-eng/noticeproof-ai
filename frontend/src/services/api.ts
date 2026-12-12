@@ -70,31 +70,87 @@ export function buildAnalysisPayload(
 
   return { text };
 }
+async function authenticate(
+  endpointPath: string,
+  payload: Record<string, unknown>
+): Promise<ApiResult<{ user: UserProfile; token: string }>> {
+  const endpoint = `${API_CONFIG.baseUrl}${endpointPath}`;
+
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      return {
+        ok: false,
+        error: {
+          code: 'VALIDATION_ERROR',
+          endpoint,
+          message: result.error || 'Authentication failed.',
+        },
+      };
+    }
+
+    const user: UserProfile = {
+      id: result.user.id,
+      fullName: result.user.name,
+      email: result.user.email,
+      role: 'student',
+      avatarInitials: result.user.name
+        .split(' ')
+        .filter(Boolean)
+        .map((name: string) => name[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase(),
+      isDemoUser: false,
+    };
+
+    return {
+      ok: true,
+      data: {
+        user,
+        token: result.token,
+      },
+    };
+  } catch {
+    return {
+      ok: false,
+      error: {
+        code: 'NETWORK_ERROR',
+        endpoint,
+        message: 'Unable to connect to the authentication server.',
+      },
+    };
+  }
+}
 
 export const noticeProofApi = {
 
-  async login(
-    _payload: AuthenticationRequest
+    async login(
+    payload: AuthenticationRequest
   ): Promise<ApiResult<{ user: UserProfile; token: string }>> {
-    return {
-      ok: false,
-      error: buildNotConnectedError(
-        API_CONFIG.endpoints.login,
-        'Authentication service'
-      ),
-    };
+    return authenticate(API_CONFIG.endpoints.login, {
+      email: payload.email,
+      password: payload.password,
+    });
   },
 
   async register(
-    _payload: RegistrationRequest
-  ): Promise<ApiResult<{ user: UserProfile }>> {
-    return {
-      ok: false,
-      error: buildNotConnectedError(
-        API_CONFIG.endpoints.register,
-        'Account registration service'
-      ),
-    };
+    payload: RegistrationRequest
+  ): Promise<ApiResult<{ user: UserProfile; token: string }>> {
+    return authenticate(API_CONFIG.endpoints.register, {
+      name: payload.fullName,
+      email: payload.email,
+      password: payload.password,
+    });
   },
 
   async resetPassword(

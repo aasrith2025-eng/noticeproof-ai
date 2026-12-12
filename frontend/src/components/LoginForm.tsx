@@ -12,7 +12,7 @@ export function LoginForm() {
   const passwordId = useId();
   const rememberId = useId();
   const navigate = useNavigate();
-  const { enterDemoWorkspace } = useAuthSession();
+const { enterDemoWorkspace, loginUser } = useAuthSession();
   const { showToast } = useToast();
 
   const [email, setEmail] = useState('');
@@ -60,6 +60,18 @@ export function LoginForm() {
 
       // Clear password from component state immediately after validation/submission attempt
       setPassword('');
+      if (response.ok && response.data) {
+  loginUser(response.data.user, response.data.token);
+
+  showToast({
+    title: 'Login successful',
+    description: 'Welcome to NoticeProof AI!',
+    variant: 'info',
+  });
+
+  navigate('/dashboard', { replace: true });
+  return;
+}
 
       if (!response.ok && response.error) {
         setServiceNotice({
@@ -94,8 +106,8 @@ export function LoginForm() {
       {serviceNotice && (
         <div className="mt-5">
           <ErrorState
-            title="Authentication Service Awaiting Integration"
-            message={`${serviceNotice.message} Use the "Enter Demo Workspace" button below to preview the full application.`}
+            title="Sign In Failed"
+            message={serviceNotice.message}
             endpoint={serviceNotice.endpoint}
           />
         </div>
@@ -217,7 +229,7 @@ export function LoginForm() {
           {isSubmitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Checking Service...</span>
+              <span>Signing In...</span>
             </>
           ) : (
             <>
