@@ -1,0 +1,8 @@
+{
+  "name": "Remix NoticeProof",
+  "description": "Verify Before You Apply — An intelligent opportunity risk assessment and cybersecurity verification platform for students, graduates, and jobseekers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,931 @@
+# Build NoticeProof — Complete Frontend Web Application
+
+Act as an expert frontend developer, UI/UX designer and React application architect.
+
+Build a premium, aesthetic, modern, dynamic and fully interactive frontend web application with the following specifications.
+
+## 1. Website identity
+
+Website name: **NoticeProof**
+
+Tagline: **Verify Before You Apply**
+
+Use the exact name NoticeProof throughout the application. Do not use NoticeProof AI as the website name.
+
+NoticeProof is an intelligent cybersecurity and opportunity risk assessment platform designed for college students, fresh graduates and jobseekers who frequently receive internship offers, scholarship announcements, job advertisements, training programmes and certification opportunities through institutional emails, WhatsApp, Telegram and social media.
+
+The application helps users identify suspicious opportunities, understand cybersecurity risks and independently verify opportunities before applying, making payments or sharing personal information.
+
+The platform will eventually use Gemini multimodal AI, a cybersecurity knowledge base and a deterministic rule-based risk assessment engine.
+
+For this development stage, build ONLY the frontend. Backend development will be handled separately by another team member.
+
+## 2. Technology stack
+
+Use the following technologies:
+
+- React for frontend development.
+- TypeScript for application logic and type safety.
+- Tailwind CSS for styling and responsive layouts.
+- React Router for client-side navigation.
+- Framer Motion or lightweight CSS animations for smooth transitions.
+- Canvas or CSS for animated backgrounds.
+- Lucide React for professional icons.
+- React hooks for state management.
+- Reusable and modular React components.
+
+Build a dynamic single-page application with functional navigation, interactive components, form validation and responsive layouts.
+
+Keep the application compatible with future PHP or Node.js REST API backend integration.
+
+Do not implement PHP backend code, Node.js backend business logic, Firebase authentication, databases or Gemini API integration during this frontend-only stage.
+
+## 3. Overall visual design
+
+Create a light, aesthetic, elegant and premium visual experience.
+
+The website should feel approachable, trustworthy, intelligent and student-friendly.
+
+Do not use a dark cybersecurity theme, black backgrounds, aggressive neon colours or hacker-style visuals.
+
+Use the following colour palette:
+
+- Cloud white: #F8FAFC
+- Pure white: #FFFFFF
+- Soft lavender: #E0E7FF
+- Pastel blue: #DBEAFE
+- Soft indigo: #6366F1
+- Mint green: #CCFBF1
+- Pastel pink: #FCE7F3
+- Pearl grey: #F1F5F9
+- Primary text: #334155
+- Heading text: #1E293B
+- Secondary text: #64748B
+
+Use muted green, amber and red only for meaningful cybersecurity risk indicators.
+
+Use Inter, Plus Jakarta Sans or a similar modern sans-serif font.
+
+Design requirements:
+
+- Clean and spacious layouts.
+- Soft pastel colours.
+- Refined glassmorphism.
+- Subtle gradients.
+- Soft shadows.
+- Rounded cards and input fields.
+- Elegant typography.
+- Consistent spacing.
+- Minimalistic icons.
+- Smooth micro-interactions.
+- Accessible colour contrast.
+- Professional visual hierarchy.
+- Responsive design.
+
+Avoid excessive gradients, clutter, oversized headings, unnecessary illustrations and generic AI chatbot layouts.
+
+Maintain a consistent design language throughout the entire website.
+
+## 4. Website logo and branding
+
+Create a simple and memorable NoticeProof logo.
+
+The logo should combine a shield, document or checkmark to represent cybersecurity, opportunity verification and trust.
+
+Use soft indigo as the primary logo colour.
+
+Display the website name as NoticeProof, with a subtle indigo emphasis on the word Proof if visually appropriate.
+
+Use the tagline Verify Before You Apply directly below the website name.
+
+Create a matching favicon.
+
+Maintain consistent branding across the login page, registration page, dashboard, sidebar and other internal pages.
+
+## 5. Animated center-aligned login page
+
+The login page must be the first page displayed when the website is opened.
+
+Create a beautiful full-screen authentication page with a light, aesthetic, continuously animated background.
+
+IMPORTANT: Do not use a split-screen login layout.
+
+Do not position branding on the left and login details on the right.
+
+All authentication content must be horizontally center-aligned and vertically centered as a single composition.
+
+Arrange the elements in the following order from top to bottom:
+
+1. NoticeProof logo.
+2. Website name: NoticeProof.
+3. Tagline: Verify Before You Apply.
+4. Small spacing.
+5. Center-aligned login card.
+6. Welcome back heading.
+7. Short sign-in description.
+8. Email address field.
+9. Password field.
+10. Remember me and Forgot password options.
+11. Sign In button.
+12. Create Account link.
+13. Subtle footer information.
+
+The website name and tagline must appear ABOVE the login form, not beside it.
+
+The logo, website name, tagline and login card must remain stationary.
+
+Use a centered authentication card with a maximum width of approximately 420–460 pixels.
+
+Use a white or semi-transparent glassmorphism card with soft shadows, rounded corners, subtle borders and comfortable spacing.
+
+The login page should feel elegant, welcoming and visually balanced.
+
+## 6. Dynamic animated login background
+
+Create a continuously moving background behind the stationary authentication content.
+
+Use a combination of:
+
+- Slowly moving pastel gradient blobs.
+- Soft lavender and pastel blue glowing shapes.
+- Subtle mint green and pastel pink accents.
+- Floating network particles.
+- Thin, faint connecting lines between particles.
+- Slowly drifting abstract geometric shapes.
+- Soft ambient lighting.
+- Smooth, seamless animation loops.
+
+The background should convey intelligence, connectivity, digital safety and modern technology without looking dark or aggressive.
+
+The animation must be subtle and sophisticated.
+
+Technical requirements:
+
+- Separate background and foreground layers.
+- Use correct z-index positioning.
+- Use pointer-events: none for decorative elements.
+- Keep the entire foreground authentication composition stationary.
+- Do not animate the position of the login card.
+- Do not move the logo, website name, tagline, input fields or buttons.
+- Ensure background animations do not interfere with typing or clicking.
+- Maintain readable text and sufficient contrast.
+- Avoid horizontal scrolling.
+- Optimize animation performance.
+- Respect prefers-reduced-motion accessibility settings.
+- Reduce animation complexity on mobile devices.
+
+Do not use heavy background videos, flashing effects or rapidly moving objects.
+
+## 7. Sign-in functionality and interface
+
+Create a complete sign-in interface containing:
+
+- Welcome back heading.
+- Short welcoming description.
+- Email address input.
+- Password input.
+- Email and lock icons where appropriate.
+- Show/hide password toggle.
+- Remember me checkbox.
+- Forgot password link.
+- Sign In button.
+- Create Account link.
+- Required field validation.
+- Email format validation.
+- Inline error messages.
+- Loading-state component.
+- Keyboard accessibility.
+
+Use smooth focus effects and elegant hover transitions.
+
+The Sign In button should use the soft indigo primary colour.
+
+Because the backend is not connected yet, provide a separate, clearly labeled Enter Demo Workspace button for frontend testing.
+
+The demo workspace button should allow developers to access and test the dashboard.
+
+Do not pretend that real authentication has occurred.
+
+Do not store passwords in localStorage, sessionStorage or any other browser storage.
+
+Do not send credentials to external services.
+
+## 8. Registration page
+
+Create a separate registration page using the same centered layout, light colour palette and animated background.
+
+The NoticeProof logo, website name and tagline must remain above the registration form.
+
+Include:
+
+- Create your account heading.
+- Full name input.
+- Email address input.
+- College or institution name, optional.
+- Password input.
+- Confirm password input.
+- Password strength indicator.
+- Show/hide password controls.
+- Terms and privacy acknowledgment checkbox.
+- Create Account button.
+- Already have an account? Sign In link.
+
+Validate all required fields.
+
+Validate email formatting.
+
+Validate password requirements.
+
+Check whether the password and confirmation match.
+
+Display clear and helpful error messages.
+
+Real account creation will be connected later. Do not create fake user accounts or store submitted credentials.
+
+## 9. Forgot password page
+
+Create a centered password recovery page using the same authentication design.
+
+Include:
+
+- NoticeProof branding.
+- Forgot your password heading.
+- Short explanatory text.
+- Email address input.
+- Reset Password button.
+- Return to Sign In link.
+- Email validation.
+- Clear error and unavailable-service states.
+
+Do not falsely claim that a password reset email has been sent.
+
+## 10. Main application layout
+
+After entering the demo workspace, display the main application interface.
+
+The main interface must use the same light, aesthetic visual language as the login page.
+
+Create:
+
+- Responsive left sidebar.
+- Professional top navigation bar.
+- Main content area.
+- Breadcrumb navigation.
+- User profile dropdown.
+- Collapsible sidebar.
+- Mobile navigation drawer.
+- Light appearance preferences.
+- Smooth page transitions.
+
+Use a white or pearl-grey sidebar with subtle borders.
+
+Use soft lavender or pastel indigo backgrounds to highlight the active navigation item.
+
+Use indigo icons and slate-grey text.
+
+Keep the dashboard professional, minimalistic and spacious.
+
+Do not display the main application sidebar on login, registration or password recovery pages.
+
+Use frontend demo route protection only. Clearly document that this is not actual authentication security.
+
+## 11. Sidebar navigation
+
+Organize the navigation into the following groups.
+
+### WORKSPACE
+
+1. Dashboard — LayoutDashboard icon.
+2. Scan Opportunity — ScanSearch icon.
+3. Analysis History — History icon.
+4. Verify Opportunity — ClipboardCheck icon.
+
+### RESOURCES
+
+5. Cyber Safety Center — ShieldCheck icon.
+6. Report Fraud — Flag icon.
+
+### ACCOUNT
+
+7. Settings — Settings icon.
+8. Logout — LogOut icon.
+
+Display the NoticeProof logo and website name at the top of the sidebar.
+
+Display a small version of the tagline if space permits.
+
+Every navigation item must open its corresponding page.
+
+Highlight the active navigation item.
+
+Include subtle hover animations.
+
+Support collapsed icon-only navigation on desktop.
+
+Support a slide-out navigation drawer on mobile.
+
+Logout must clear the demo session and return the user to the login page.
+
+## 12. Top navigation bar
+
+Create a clean and professional top navigation bar containing:
+
+- Sidebar toggle button.
+- Current page name.
+- Breadcrumb navigation.
+- Help or information button.
+- Notification interface with an honest empty state.
+- User avatar.
+- Profile dropdown.
+
+The profile dropdown should contain Profile, Settings and Logout options.
+
+Use a white background, subtle borders and minimal shadows.
+
+Keep the header consistent across all internal pages.
+
+## 13. Dashboard page
+
+Create an aesthetic, interactive dashboard.
+
+Include a welcoming header:
+
+Welcome to NoticeProof
+
+Supporting text:
+
+Your next opportunity deserves a second look.
+
+Create a prominent Scan New Opportunity button.
+
+Create a soft pastel welcome banner explaining that students can analyze internship, scholarship, job and training announcements.
+
+Include the following dashboard statistic cards:
+
+- Total Opportunities Analyzed.
+- Low-Risk Findings.
+- High-Risk Findings.
+- Pending Verification.
+
+Use zero values when no real analysis data exists.
+
+Do not generate fabricated statistics.
+
+Create quick-action cards for:
+
+- Analyze Email or Text.
+- Upload Screenshot.
+- Upload PDF.
+- Verify an Opportunity.
+
+Each quick-action card should navigate to the correct page or scanner tab.
+
+Create a Recent Analysis section with a clean empty state.
+
+Create a How NoticeProof Works section showing:
+
+1. Submit an opportunity.
+2. Extract relevant information.
+3. Identify suspicious indicators.
+4. Review evidence.
+5. Verify independently.
+
+Create a Cyber Safety Tip card.
+
+Use soft pastel cards, minimal icons, rounded corners and subtle hover effects.
+
+## 14. Scan Opportunity page
+
+Create a dedicated opportunity scanner interface.
+
+Use the heading:
+
+Analyze an Opportunity
+
+Supporting text:
+
+Upload or paste an opportunity to identify potential risks before applying.
+
+Create three interactive input tabs:
+
+1. Paste Text.
+2. Upload Screenshot.
+3. Upload PDF.
+
+### Paste Text tab
+
+Include:
+
+- Opportunity title, optional.
+- Opportunity type selector.
+- Claimed organization name, optional.
+- Sender email address, optional.
+- Application URL, optional.
+- Large text area for email or message content.
+- Character counter.
+- Clear input button.
+
+Opportunity type options:
+
+- Internship.
+- Job.
+- Scholarship.
+- Training programme.
+- Certification course.
+- Other.
+
+### Upload Screenshot tab
+
+Include:
+
+- Aesthetic drag-and-drop upload area.
+- Browse Files button.
+- PNG, JPG and JPEG support.
+- Image preview.
+- File name.
+- File size.
+- Remove file button.
+- Replace file button.
+- File validation errors.
+
+### Upload PDF tab
+
+Include:
+
+- PDF drag-and-drop area.
+- Browse Files button.
+- File name and size display.
+- PDF preview if practical.
+- Remove file button.
+- Replace file button.
+- File validation errors.
+
+Use a configurable prototype file size limit of 10 MB.
+
+Create a privacy warning reminding users to remove passwords, OTPs, Aadhaar numbers, banking credentials and unnecessary personal information before submitting content.
+
+Include a required acknowledgment of the privacy warning.
+
+Create a prominent Analyze Opportunity button.
+
+Validate the selected input before allowing submission.
+
+Because the analysis backend is not connected yet, display an honest Analysis Service Awaiting Integration message.
+
+Do not send files to external services.
+
+Do not generate fake AI analysis results.
+
+## 15. Analysis loading interface
+
+Create a reusable analysis loading component for future backend integration.
+
+Design a clean animated progress interface with the following possible processing stages:
+
+- Reading submitted content.
+- Extracting opportunity information.
+- Checking cybersecurity indicators.
+- Preparing risk assessment.
+- Generating verification guidance.
+
+Use soft indigo progress indicators and subtle animations.
+
+The loading interface should be controlled by actual application state when the backend is integrated.
+
+Do not simulate a successful real analysis during frontend-only development.
+
+A separately labeled component preview is acceptable for design testing.
+
+## 16. Analysis Results page
+
+Create a professional, evidence-based analysis report interface.
+
+The results page must be designed to accept real structured JSON data from the future backend.
+
+Include the following sections:
+
+### Opportunity overview
+
+- Claimed organization name.
+- Opportunity type.
+- Opportunity title.
+- Sender email address.
+- Salary or stipend.
+- Registration fee.
+- Application deadline.
+- Application URL displayed safely as text.
+- Recruitment process.
+
+### Risk assessment
+
+Support four possible states:
+
+- Low Risk.
+- Medium Risk.
+- High Risk.
+- Insufficient Evidence.
+
+Use soft green, amber, red and neutral grey respectively.
+
+Include a risk indicator score component ranging from 0 to 100.
+
+Clearly explain that the score represents matched risk indicators, not the probability of fraud.
+
+### Critical warnings
+
+Provide a prominent section for critical cybersecurity indicators, such as requests to disclose OTPs or passwords.
+
+### Detected suspicious indicators
+
+Each indicator card should contain:
+
+- Indicator name.
+- Severity.
+- Original supporting evidence.
+- Explanation.
+- Recommended action.
+- Knowledge base rule ID.
+- Relevant advisory reference when provided by the backend.
+
+### Extracted information
+
+Display structured opportunity details in a readable table or card layout.
+
+### Verification status
+
+Display whether the opportunity has been independently verified.
+
+Do not label an opportunity genuine merely because it has a low-risk score.
+
+### Recommended actions
+
+Create an actionable list of recommended safety steps.
+
+### Verification checklist
+
+Include interactive verification tasks.
+
+### Report actions
+
+Include:
+
+- Scan Another Opportunity.
+- View Verification Checklist.
+- Download Report.
+- Save Report.
+
+Disable actions that require unavailable backend functionality and explain why.
+
+Display an honest empty state when no analysis exists.
+
+Provide a separately labeled illustrative sample report for frontend design testing.
+
+Never display the sample report as a real analysis result.
+
+Include the disclaimer:
+
+NoticeProof provides risk assessment and verification guidance. It does not guarantee the authenticity of an opportunity.
+
+## 17. Analysis History page
+
+Create a clean and responsive history page.
+
+Include:
+
+- Search bar.
+- Opportunity type filter.
+- Risk level filter.
+- Date filter.
+- Analysis history table.
+- Mobile-friendly report cards.
+- View Report action.
+- Delete Report action.
+- Pagination-ready layout.
+- Empty state.
+
+History table columns:
+
+- Opportunity name.
+- Organization.
+- Opportunity type.
+- Analysis date.
+- Risk level.
+- Verification status.
+- Actions.
+
+Use an empty dataset by default.
+
+Do not fabricate previous analyses.
+
+Keep the page ready for future database integration.
+
+## 18. Verify Opportunity page
+
+Create an interactive independent verification module.
+
+Include the following checklist:
+
+1. Independently locate the organization's official website.
+2. Check the official careers or scholarship portal.
+3. Confirm that the opportunity is officially advertised.
+4. Compare the sender email address with official contact information.
+5. Verify the application URL.
+6. Confirm any registration or application fee requirements.
+7. Avoid sharing OTPs, passwords and banking credentials.
+8. Contact the college placement cell if necessary.
+9. Confirm the recruitment or selection process.
+10. Review the opportunity before applying.
+
+Include:
+
+- Interactive checkboxes.
+- Verification progress bar.
+- Completed task counter.
+- Reset checklist button.
+- Helpful explanations.
+- Trusted verification resources.
+
+Completing the checklist must not automatically certify an opportunity as genuine.
+
+## 19. Cyber Safety Center
+
+Create an educational cybersecurity resource page with aesthetic pastel cards.
+
+Include the following topics:
+
+- Fake internship offers.
+- Fraudulent job advertisements.
+- Scholarship scams.
+- Company impersonation.
+- Phishing links.
+- Fraudulent registration fees.
+- Fake training programmes.
+- OTP and credential theft.
+- Artificial urgency.
+- Unrealistic compensation promises.
+- Personal data protection.
+- Safe online application practices.
+
+Use expandable cards or accordion components.
+
+Each card should contain a short explanation, warning signs and recommended preventive actions.
+
+Provide trusted resource links:
+
+- National Career Service: https://www.ncs.gov.in/
+- CERT-In: https://www.cert-in.org.in/
+- National Scholarship Portal: https://scholarships.gov.in/
+- Indian Cyber Crime Coordination Centre: https://i4c.mha.gov.in/
+- National Cyber Crime Reporting Portal: https://cybercrime.gov.in/
+
+Use accurate educational content.
+
+Do not fabricate government partnerships or official certifications.
+
+## 20. Report Fraud page
+
+Create a clear and helpful reporting guidance page.
+
+Include:
+
+- What to do if you suspect an opportunity is fraudulent.
+- How to preserve relevant evidence.
+- Guidance to avoid further payments.
+- Guidance to protect compromised accounts.
+- Guidance to contact the bank or relevant institution when necessary.
+- National Cyber Crime Reporting Portal.
+- Financial cyber fraud helpline: 1930.
+
+Provide a button linking to https://cybercrime.gov.in/.
+
+Provide a Copy Helpline Number button.
+
+Do not claim that NoticeProof directly submits reports to government systems.
+
+## 21. Settings and Profile page
+
+Create a professional settings interface containing:
+
+- Profile avatar.
+- Full name.
+- Email address.
+- College or institution.
+- Appearance preferences.
+- Notification preferences.
+- Privacy information.
+- Account management section.
+- Logout option.
+
+Enable only settings that can actually function locally.
+
+Store non-sensitive appearance preferences locally if necessary.
+
+Do not store passwords or sensitive personal information in browser storage.
+
+Do not falsely claim that server-side profile information has been updated.
+
+Keep account management features ready for future authentication integration.
+
+## 22. Frontend architecture and folder structure
+
+Organize the application into clean, reusable folders:
+
+- components
+- pages
+- layouts
+- hooks
+- services
+- types
+- utilities
+- assets
+- styles
+
+Create reusable components for:
+
+- AnimatedBackground.
+- AuthenticationLayout.
+- LoginForm.
+- RegistrationForm.
+- Sidebar.
+- Header.
+- Breadcrumbs.
+- DashboardCard.
+- FileUploader.
+- ScannerTabs.
+- RiskBadge.
+- RiskScore.
+- EvidenceCard.
+- VerificationChecklist.
+- LoadingState.
+- EmptyState.
+- ErrorState.
+- Modal.
+- ToastNotification.
+
+Avoid placing the entire application in a single large component.
+
+Use clean TypeScript interfaces and reusable component properties.
+
+## 23. Backend integration preparation
+
+Prepare the frontend for future PHP or Node.js REST API integration.
+
+Create a centralized API service layer.
+
+Create TypeScript interfaces for:
+
+- UserProfile.
+- AuthenticationRequest.
+- AnalysisRequest.
+- ExtractedOpportunity.
+- RiskIndicator.
+- AnalysisResponse.
+- VerificationTask.
+- AnalysisHistory.
+
+Prepare configurable interfaces for these proposed endpoints:
+
+- POST /api/auth/login
+- POST /api/auth/register
+- POST /api/auth/reset-password
+- POST /api/analyze
+- GET /api/history
+- GET /api/history/:id
+- DELETE /api/history/:id
+- GET /api/profile
+- PATCH /api/profile
+
+Coordinate the final request and response formats with the backend developer.
+
+Support future multipart form submissions for screenshot and PDF analysis.
+
+Do not call nonexistent endpoints during frontend-only development.
+
+Use explicit service-not-connected states.
+
+Do not expose API keys or credentials.
+
+Do not implement the Gemini API, cybersecurity rule engine, PHP backend, Node.js backend, Firebase or Firestore.
+
+## 24. Dynamic frontend interactions
+
+Ensure all frontend interactions work correctly.
+
+Include:
+
+- Animated authentication background.
+- Login and registration switching.
+- Password visibility toggles.
+- Password strength indicator.
+- Form validation.
+- Demo workspace access.
+- Responsive sidebar navigation.
+- Sidebar collapse and expand.
+- Mobile navigation drawer.
+- Active page highlighting.
+- Profile dropdown.
+- Scanner tab switching.
+- Text input character counter.
+- Drag-and-drop file uploads.
+- Screenshot previews.
+- PDF file selection.
+- File removal and replacement.
+- Search and filter interfaces.
+- Verification checklist.
+- Verification progress bar.
+- Expandable educational cards.
+- Copy helpline number.
+- Modal interactions.
+- Toast notifications.
+- Demo logout.
+
+Avoid nonfunctional buttons.
+
+If an action requires backend integration, disable it appropriately or display a clear explanatory message.
+
+## 25. Responsive design
+
+Ensure the website is fully responsive across:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Mobile phones.
+
+The login page must remain center-aligned on every screen size.
+
+Keep the logo, NoticeProof website name and Verify Before You Apply tagline above the authentication card.
+
+On smaller screens, adjust spacing and card width without changing the overall centered composition.
+
+Allow vertical scrolling when necessary to accommodate registration forms.
+
+Avoid horizontal scrolling, overlapping content and clipped elements.
+
+Make buttons and form controls touch-friendly.
+
+## 26. Accessibility and performance
+
+Ensure:
+
+- Accessible form labels.
+- Keyboard navigation.
+- Visible focus indicators.
+- Sufficient colour contrast.
+- Meaningful button labels.
+- Reduced-motion support.
+- Optimized animation performance.
+- Efficient React rendering.
+- Proper cleanup of animation loops.
+- Proper cleanup of temporary file preview URLs.
+- Responsive image handling.
+
+Do not sacrifice usability for decorative animations.
+
+## 27. Security and privacy requirements
+
+During frontend development:
+
+- Never store real passwords.
+- Never expose API keys.
+- Never upload selected files to external services.
+- Never automatically open suspicious URLs.
+- Validate selected file types and sizes.
+- Display privacy warnings.
+- Treat submitted content as untrusted data.
+- Render user-submitted content as text rather than executable HTML.
+- Do not fabricate authentication success.
+- Do not fabricate AI analysis.
+- Do not claim that an opportunity is guaranteed genuine.
+
+Clearly distinguish frontend demonstrations from actual implemented backend functionality.
+
+## 28. Final deliverables
+
+Generate the complete frontend application with all requested pages, components, navigation and visual interactions.
+
+Ensure the project compiles without errors.
+
+Include a README explaining:
+
+- Project overview.
+- Technology stack.
+- Installation instructions.
+- How to run the frontend.
+- Folder structure.
+- Available routes.
+- Implemented frontend features.
+- Pending backend features.
+- Proposed API integration structure.
+
+Keep the application modular so that three team members can collaborate through GitHub without overwriting each other's work.
+
+Do not generate an unnecessary marketing landing page before the login screen.
+
+The login screen must be the first page.
+
+The final website must be visually impressive, aesthetic, light-themed, dynamic, responsive and suitable for a national-level hackathon demonstration.
+
+The most important visual requirement is a beautiful, center-aligned login page with the NoticeProof logo, website name and Verify Before You Apply tagline above the stationary authentication form, while a soft pastel animated background moves continuously behind it.
+
+Build the complete frontend now.
