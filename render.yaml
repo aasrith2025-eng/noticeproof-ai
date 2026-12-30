@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: noticeproof-ai-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://aasrith2025-eng.github.io
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: JWT_SECRET
+        sync: false
+      - key: SQLITE_DB_PATH
+        value: /var/data/users.db
+    disk:
+      name: noticeproof-data
+      mountPath: /var/data
+      sizeGB: 1
