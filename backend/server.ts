@@ -21,9 +21,24 @@ const PORT = Number(process.env.PORT || 4000);
 
 app.disable("x-powered-by");
 
-// Allow local frontend development.
+// Allow local frontend development and any configured hosted origins.
+const additionalOrigins = (process.env.CORS_ORIGIN || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
 app.use(cors({
-    origin: /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/
+    origin: (origin, callback) => {
+        if (
+            !origin ||
+            /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ||
+            additionalOrigins.includes(origin)
+        ) {
+            callback(null, true);
+            return;
+        }
+        callback(null, false);
+    }
 }));
 
 app.use(express.json({
@@ -352,7 +367,7 @@ app.use((_req, res) => {
 
 // Start the local server.
 
-app.listen(PORT, "127.0.0.1", () => {
+app.listen(PORT, "0.0.0.0", () => {
     console.log("");
     console.log("==================================");
     console.log("NOTICEPROOF AI BACKEND");

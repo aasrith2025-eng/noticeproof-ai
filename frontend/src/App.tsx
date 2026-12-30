@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ToastNotification } from './components/ToastNotification';
 import { AuthSessionProvider, useAuthSession } from './hooks/useAuthSession';
 import { PreferencesProvider } from './hooks/usePreferences';
@@ -42,7 +42,7 @@ export default function App() {
     <PreferencesProvider>
       <ToastProvider>
         <AuthSessionProvider>
-          <BrowserRouter>
+          <HashRouter>
             <Routes>
               {/* Login page MUST be the first page displayed when opened */}
               <Route
@@ -147,7 +147,7 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <ToastNotification />
-          </BrowserRouter>
+          </HashRouter>
         </AuthSessionProvider>
       </ToastProvider>
     </PreferencesProvider>

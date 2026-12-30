@@ -3,6 +3,7 @@ import "dotenv/config";
 import { Router } from "express";
 import { DatabaseSync } from "node:sqlite";
 import { randomUUID } from "node:crypto";
+import fs from "node:fs";
 import path from "node:path";
 import argon2 from "argon2";
 import jwt from "jsonwebtoken";
@@ -17,9 +18,13 @@ if (!JWT_SECRET || JWT_SECRET.length < 64) {
     throw new Error("A strong JWT_SECRET is required.");
 }
 
-const db = new DatabaseSync(
-    path.resolve(process.cwd(), "users.db")
-);
+const dbPath = process.env.SQLITE_DB_PATH
+    ? path.resolve(process.env.SQLITE_DB_PATH)
+    : path.resolve(process.cwd(), "users.db");
+
+fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+
+const db = new DatabaseSync(dbPath);
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS users (
