@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   AnalysisHistory,
   AnalysisRequest,
   AnalysisResponse,
@@ -153,6 +153,7 @@ export const noticeProofApi = {
     });
   },
 
+
   async resetPassword(
     _payload: PasswordResetRequest
   ): Promise<ApiResult<{ requested: boolean }>> {
@@ -284,7 +285,7 @@ export const noticeProofApi = {
 
           opportunityType:
             opportunityMap[
-              String(analysis.opportunity_type).toLowerCase()
+            String(analysis.opportunity_type).toLowerCase()
             ] || 'Other',
 
           opportunityTitle:
